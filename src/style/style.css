@@ -1,0 +1,167 @@
+/*
+  Josh's Custom CSS Reset
+  https://www.joshwcomeau.com/css/custom-css-reset/
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* Beginning of Style */
+:root {
+  --color-primary: #008c93;
+  --color-bg: #eeeeee;
+  --color-border: #bbbbbb;
+  --color-main-text: #2e2e2e;
+  --color-muted-text: #595959;
+  --color-hover: #00767c;
+  --color-hover-gray: #7a7a7a;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: var(--color-main-text);
+}
+
+.app-container {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 6fr;
+}
+
+.sidebar {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px var(--color-border) solid;
+}
+
+.title {
+  color: var(--color-primary);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-container {
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px #bbbbbb solid;
+  align-items: center;
+}
+
+.add-task, .submit, .close {
+  background-color: var(--color-primary);
+  border: none;
+  padding: 8px 32px;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.add-task:hover, .submit:hover {
+  background-color: var(--color-hover);
+}
+
+.task-container {
+  background-color: var(--color-bg);
+  flex: 1;
+  padding: 36px;
+}
+
+.task-title {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.task-card {
+  border: 1px var(--color-border) solid;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.task-date {
+  color: var(--color-muted-text);
+}
+
+dialog {
+  width: 500px;
+  border: 1px var(--color-border) solid;
+  border-radius: 10px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  row-gap: 24px;
+  column-gap: 16px;
+  padding: 16px;
+}
+
+textarea {
+  height: 150px;
+}
+
+.close {
+  justify-self: left;
+  background-color: var(--color-muted-text);
+}
+
+.close:hover {
+  background-color: var(--color-hover-gray);
+}
+
+.submit {
+  justify-self: right;
+}
+
+form button {
+  margin-top: 16px;
+}
