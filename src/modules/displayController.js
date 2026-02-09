@@ -31,6 +31,23 @@ function createFormElement(element, id, name, type) {
     return node;
 }
 
+function createTaskDialog(task) {
+    const dialog = document.createElement("dialog");
+    dialog.setAttribute("closedby", "any");
+    const taskDetail = createDOM("h2", "task-detail", "Task Details");
+    const taskTitle = createDOM("h3", "dialog-task-title", task.title);
+    const taskDate = createDOM("p", "task-date", task.dueDate);
+    const taskPriority = createDOM("p", "dialog-task-prio", task.priority);
+    const taskDescription = createDOM("p", "dialog-task-desc", task.description);
+
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+    });
+
+    dialog.append(taskDetail, taskTitle, taskDate, taskPriority, taskDescription);
+    return dialog;
+}
+
 function renderProject(project) {
     const main = document.querySelector("main");
 
@@ -47,6 +64,13 @@ function renderProject(project) {
         const taskCard = createDOM("div", "task-card", "");
         const taskName = createDOM("h4", "task-name", task.title);
         const taskDate = createDOM("p", "task-date", task.dueDate);
+        
+
+        taskCard.addEventListener("click", () => {
+            const taskDialog = createTaskDialog(task);
+            taskContainer.append(taskDialog);
+            taskDialog.showModal();
+        });
 
         taskCard.append(taskName, taskDate);
         taskGrid.append(taskCard);
