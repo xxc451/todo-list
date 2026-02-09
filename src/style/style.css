@@ -196,3 +196,8 @@ form button {
   background: none;
   cursor: pointer;
 }
+
+.x-close svg {
+  width: 24px;
+  height: 24px;
+}
