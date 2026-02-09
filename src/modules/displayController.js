@@ -1,4 +1,5 @@
 import Task from "./task.js";
+import closeImage from "../img/close.svg";
 
 const appContainer = document.querySelector(".app-container");
 
@@ -43,7 +44,15 @@ function createFormElement(element, id, name, type, value) {
 function createTaskDialog(task, project) {
     const dialog = document.createElement("dialog");
     dialog.setAttribute("closedby", "any");
+
+    const dialogHeader = createDOM("div", "dialog-header", "");
     const taskDetail = createDOM("h2", "task-detail", "Task Details");
+    const closeButton = createDOM("button", "x-close", "");
+    const closeIcon = createDOM("img", "close-icon", "");
+    closeIcon.setAttribute("src", closeImage);
+    dialogHeader.append(taskDetail, closeButton);
+    closeButton.append(closeIcon);
+
     const taskTitle = createDOM("h3", "dialog-task-title", task.title);
     const taskDate = createDOM("p", "task-date", task.dueDate);
     const taskPriority = createDOM("p", "dialog-task-prio", task.priority);
@@ -61,7 +70,11 @@ function createTaskDialog(task, project) {
         editTaskDialog.showModal();
     });
 
-    dialog.append(taskDetail, taskTitle, taskDate, taskPriority, taskDescription, editTaskButton);
+    closeButton.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    dialog.append(dialogHeader, taskTitle, taskDate, taskPriority, taskDescription, editTaskButton);
     return dialog;
 }
 
