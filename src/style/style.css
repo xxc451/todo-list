@@ -89,7 +89,7 @@ main {
   align-items: center;
 }
 
-.add-task, .submit, .close {
+.add-task, .submit, .close, .edit-task {
   background-color: var(--color-primary);
   border: none;
   padding: 8px 32px;
@@ -183,4 +183,8 @@ form button {
 
 .dialog-task-desc {
   margin-top: 8px;
+}
+
+.edit-task {
+  margin-top: 32px;
 }

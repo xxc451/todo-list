@@ -1,5 +1,7 @@
 import Task from "./task.js";
 
+const appContainer = document.querySelector(".app-container");
+
 function createDOM(element, nodeClass, text) {
     const node = document.createElement(element);
     if (nodeClass) {
@@ -17,7 +19,7 @@ function createLabelElement(forId, text) {
     return element;
 }
 
-function createFormElement(element, id, name, type) {
+function createFormElement(element, id, name, type, value) {
     const node = document.createElement(element);
     if (id) {
         node.setAttribute("id", id);
@@ -28,10 +30,17 @@ function createFormElement(element, id, name, type) {
     if (type) {
         node.setAttribute("type", type);
     }
+    if (value) {
+        if (element === "textarea") {
+            node.defaultValue = value;
+        } else {
+            node.setAttribute("value", value);
+        }
+    }
     return node;
 }
 
-function createTaskDialog(task) {
+function createTaskDialog(task, project) {
     const dialog = document.createElement("dialog");
     dialog.setAttribute("closedby", "any");
     const taskDetail = createDOM("h2", "task-detail", "Task Details");
@@ -39,27 +48,35 @@ function createTaskDialog(task) {
     const taskDate = createDOM("p", "task-date", task.dueDate);
     const taskPriority = createDOM("p", "dialog-task-prio", task.priority);
     const taskDescription = createDOM("p", "dialog-task-desc", task.description);
+    const editTaskButton = createDOM("button", "edit-task", "Edit Task");
 
     dialog.addEventListener("close", () => {
         dialog.remove();
     });
 
-    dialog.append(taskDetail, taskTitle, taskDate, taskPriority, taskDescription);
+    editTaskButton.addEventListener("click", () => {
+        const editTaskDialog = createEditTaskDialog(task, project);
+        appContainer.append(editTaskDialog);
+        dialog.close();
+        editTaskDialog.showModal();
+    });
+
+    dialog.append(taskDetail, taskTitle, taskDate, taskPriority, taskDescription, editTaskButton);
     return dialog;
 }
 
-function createTaskForm() {
+function createTaskForm(task) {
     const form = createDOM("form", null, "");
     form.setAttribute("method", "dialog");
 
     const nameLabel = createLabelElement("task-name", "Title: ")
-    const nameInput = createFormElement("input", "task-name", "task-name", "text");
+    const nameInput = createFormElement("input", "task-name", "task-name", "text", task?.title);
 
     const descLabel = createLabelElement("task-desc", "Description: ");
-    const descInput = createFormElement("textarea", "task-desc", "task-desc", null);
+    const descInput = createFormElement("textarea", "task-desc", "task-desc", null, task?.description);
 
     const dateLabel = createLabelElement("task-date", "Due: ");
-    const dateInput = createFormElement("input", "task-date", "task-date", "date");
+    const dateInput = createFormElement("input", "task-date", "task-date", "date", task?.dueDate);
 
     const prioLabel = createLabelElement("task-priority", "Priority: ");
     const prioSelect = document.createElement("select");
@@ -68,6 +85,18 @@ function createTaskForm() {
     const optionOne = createDOM("option", null, "Low");
     const optionTwo = createDOM("option", null, "Medium");
     const optionThree = createDOM("option", null, "High");
+
+    switch(task?.priority) {
+        case "Low":
+            optionOne.selected = true;
+            break;
+        case "Medium":
+            optionTwo.selected = true;
+            break;
+        case "High":
+            optionThree.selected = true;
+            break;
+    }
 
     const closeButton = createDOM("button", "close", "Close");
     closeButton.setAttribute("type", "button");
@@ -108,6 +137,34 @@ function createAddTaskDialog(project) {
     return dialog;
 }
 
+function createEditTaskDialog(task, project) {
+    const dialog = createDOM("dialog", null, "");
+    dialog.setAttribute("closedby", "any");
+    const formTitle = createDOM("h2", "form-title", "Edit Task");
+    const form = createTaskForm(task);
+
+    const closeButton = form.querySelector(".close");
+    const submitButton = form.querySelector(".submit");
+
+    closeButton.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    submitButton.addEventListener("click", () => {
+        const formData = new FormData(form);
+        task.update(formData.get("task-name"), formData.get("task-desc"), formData.get("task-date"), formData.get("task-priority"));
+        renderProject(project);
+    });
+
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+    });
+
+    dialog.append(formTitle, form);
+
+    return dialog;
+}
+
 function renderProject(project) {
     const main = document.querySelector("main");
 
@@ -126,7 +183,7 @@ function renderProject(project) {
         const taskDate = createDOM("p", "task-date", task.dueDate);
         
         taskCard.addEventListener("click", () => {
-            const taskDialog = createTaskDialog(task);
+            const taskDialog = createTaskDialog(task, project);
             taskContainer.append(taskDialog);
             taskDialog.showModal();
         });
