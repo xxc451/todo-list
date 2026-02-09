@@ -9,8 +9,9 @@ class Project {
         this.tasks.push(task);
     }
 
-    removeTask(taskId) {
-        this.tasks = this.tasks.filter(task => task.id !== taskId);
+    removeTask(task) {
+        const index = this.tasks.indexOf(task);
+        this.tasks.splice(index, 1);
     }
 }
 

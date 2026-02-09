@@ -7,8 +7,9 @@ class Todo {
         this.projects.push(project);
     }
 
-    deleteProject(projectId) {
-        this.projects = this.projects.filter(project => project.id !== projectId);
+    deleteProject(project) {
+        const index = this.projects.indexOf(project);
+        this.projects.splice(index, 1);
     }
 }
 
