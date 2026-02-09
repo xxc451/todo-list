@@ -48,38 +48,7 @@ function createTaskDialog(task) {
     return dialog;
 }
 
-function renderProject(project) {
-    const main = document.querySelector("main");
-
-    main.textContent = "";
-
-    const headerContainer = createDOM("div", "header-container", "");
-    const projectName = createDOM("h2", "project-name", project.name);
-    const addTaskButton = createDOM("button", "add-task", "Add Task");
-    const taskContainer = createDOM("div", "task-container", "");
-    const taskTitle = createDOM("h3", "task-title", "Your Tasks");
-    const taskGrid = createDOM("div", "task-grid", "");
-
-    for (const task of project.tasks) {
-        const taskCard = createDOM("div", "task-card", "");
-        const taskName = createDOM("h4", "task-name", task.title);
-        const taskDate = createDOM("p", "task-date", task.dueDate);
-        
-
-        taskCard.addEventListener("click", () => {
-            const taskDialog = createTaskDialog(task);
-            taskContainer.append(taskDialog);
-            taskDialog.showModal();
-        });
-
-        taskCard.append(taskName, taskDate);
-        taskGrid.append(taskCard);
-    }
-
-    const dialog = createDOM("dialog", null, "");
-    dialog.setAttribute("closedby", "any");
-    const formTitle = createDOM("h2", "form-title", "Create Task");
-
+function createTaskForm() {
     const form = createDOM("form", null, "");
     form.setAttribute("method", "dialog");
 
@@ -106,12 +75,20 @@ function renderProject(project) {
 
     prioSelect.append(optionOne, optionTwo, optionThree);
     form.append(nameLabel, nameInput, descLabel, descInput, dateLabel, dateInput, prioLabel, prioSelect, closeButton, submitButton);
+
+    return form;
+}
+
+function createAddTaskDialog(project) {
+    const dialog = createDOM("dialog", null, "");
+    dialog.setAttribute("closedby", "any");
+    const formTitle = createDOM("h2", "form-title", "Create Task");
+    const form = createTaskForm();
+
     dialog.append(formTitle, form);
 
-    addTaskButton.addEventListener("click", () => {
-        form.reset();
-        dialog.showModal();
-    });
+    const closeButton = form.querySelector(".close");
+    const submitButton = form.querySelector(".submit");
 
     closeButton.addEventListener("click", () => {
         dialog.close();
@@ -124,10 +101,49 @@ function renderProject(project) {
         renderProject(project);
     });
 
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+    });
+
+    return dialog;
+}
+
+function renderProject(project) {
+    const main = document.querySelector("main");
+
+    main.textContent = "";
+
+    const headerContainer = createDOM("div", "header-container", "");
+    const projectName = createDOM("h2", "project-name", project.name);
+    const addTaskButton = createDOM("button", "add-task", "Add Task");
+    const taskContainer = createDOM("div", "task-container", "");
+    const taskTitle = createDOM("h3", "task-title", "Your Tasks");
+    const taskGrid = createDOM("div", "task-grid", "");
+
+    for (const task of project.tasks) {
+        const taskCard = createDOM("div", "task-card", "");
+        const taskName = createDOM("h4", "task-name", task.title);
+        const taskDate = createDOM("p", "task-date", task.dueDate);
+        
+        taskCard.addEventListener("click", () => {
+            const taskDialog = createTaskDialog(task);
+            taskContainer.append(taskDialog);
+            taskDialog.showModal();
+        });
+
+        taskCard.append(taskName, taskDate);
+        taskGrid.append(taskCard);
+    }
+
+    addTaskButton.addEventListener("click", () => {
+        const addTaskDialog = createAddTaskDialog(project);
+        main.append(addTaskDialog);
+        addTaskDialog.showModal();
+    });
 
     taskContainer.append(taskTitle,taskGrid);
     headerContainer.append(projectName, addTaskButton);
-    main.append(headerContainer, taskContainer, dialog);
+    main.append(headerContainer, taskContainer);
 }
 
 function renderSidebar(todo) {
