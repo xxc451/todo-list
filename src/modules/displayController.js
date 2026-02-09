@@ -65,10 +65,18 @@ function createTaskDialog(task, project) {
     const taskTitle = createDOM("h3", "dialog-task-title", task.title);
     const taskDatePrio = createDatePrio(task);
     const taskDescription = createDOM("p", "dialog-task-desc", task.description);
+    const deleteTaskButton = createDOM("button", "close", "Delete Task");
     const editTaskButton = createDOM("button", "edit-task", "Edit Task");
 
     dialog.addEventListener("close", () => {
         dialog.remove();
+    });
+
+    deleteTaskButton.addEventListener("click", () => {
+        if (confirm("Are you sure?")) {
+            project.removeTask(task);
+            renderProject(project);
+        }
     });
 
     editTaskButton.addEventListener("click", () => {
@@ -82,7 +90,7 @@ function createTaskDialog(task, project) {
         dialog.close();
     });
 
-    dialog.append(dialogHeader, taskTitle, taskDatePrio, taskDescription, editTaskButton);
+    dialog.append(dialogHeader, taskTitle, taskDatePrio, taskDescription, deleteTaskButton, editTaskButton);
     return dialog;
 }
 
