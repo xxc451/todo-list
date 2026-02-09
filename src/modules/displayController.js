@@ -41,6 +41,15 @@ function createFormElement(element, id, name, type, value) {
     return node;
 }
 
+function createDatePrio(task) {
+    const container = createDOM("div", "task-date-prio", "");
+    const date = createDOM("p", "task-date", task.dueDate);
+    const prio = createDOM("p", "task-prio", `${task.priority} Priority`);
+    prio.classList.add(task.priority);
+    container.append(date, prio);
+    return container;
+}
+
 function createTaskDialog(task, project) {
     const dialog = document.createElement("dialog");
     dialog.setAttribute("closedby", "any");
@@ -54,8 +63,7 @@ function createTaskDialog(task, project) {
     closeButton.append(closeIcon);
 
     const taskTitle = createDOM("h3", "dialog-task-title", task.title);
-    const taskDate = createDOM("p", "task-date", task.dueDate);
-    const taskPriority = createDOM("p", "dialog-task-prio", task.priority);
+    const taskDatePrio = createDatePrio(task);
     const taskDescription = createDOM("p", "dialog-task-desc", task.description);
     const editTaskButton = createDOM("button", "edit-task", "Edit Task");
 
@@ -74,7 +82,7 @@ function createTaskDialog(task, project) {
         dialog.close();
     });
 
-    dialog.append(dialogHeader, taskTitle, taskDate, taskPriority, taskDescription, editTaskButton);
+    dialog.append(dialogHeader, taskTitle, taskDatePrio, taskDescription, editTaskButton);
     return dialog;
 }
 
@@ -193,7 +201,7 @@ function renderProject(project) {
     for (const task of project.tasks) {
         const taskCard = createDOM("div", "task-card", "");
         const taskName = createDOM("h4", "task-name", task.title);
-        const taskDate = createDOM("p", "task-date", task.dueDate);
+        const taskDatePrio = createDatePrio(task);
         
         taskCard.addEventListener("click", () => {
             const taskDialog = createTaskDialog(task, project);
@@ -201,7 +209,7 @@ function renderProject(project) {
             taskDialog.showModal();
         });
 
-        taskCard.append(taskName, taskDate);
+        taskCard.append(taskName, taskDatePrio);
         taskGrid.append(taskCard);
     }
 

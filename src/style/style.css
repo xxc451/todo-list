@@ -201,3 +201,41 @@ form button {
   width: 24px;
   height: 24px;
 }
+
+.task-date-prio {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+dialog .task-date-prio {
+  justify-content: flex-start;
+}
+
+.task-prio {
+  padding: 0 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+}
+
+.Low {
+  color: #1f7a3f;
+  background-color: #e6f4ec;
+  border: 1px solid #1f7a3f;
+}
+
+.Medium {
+  color: #b45309;
+  background-color: #fff4e5;
+  border: 1px solid #b45309;
+}
+
+.High {
+  color: #b91c1c;
+  background-color: #fde8e8;
+  border: 1px solid #b91c1c;
+}
