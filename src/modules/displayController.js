@@ -1,5 +1,6 @@
 import Task from "./task.js";
 import closeImage from "../img/close.svg";
+import Project from "./project.js";
 
 const appContainer = document.querySelector(".app-container");
 
@@ -194,6 +195,41 @@ function createEditTaskDialog(task, project) {
     return dialog;
 }
 
+function createAddProjectDialog(todo) {
+    const dialog = createDOM("dialog", null, "");
+    dialog.setAttribute("closedby", "any");
+    const formTitle = createDOM("h2", "form-title", "Create Project");
+
+    const form = createDOM("form", null, "");
+    form.setAttribute("method", "dialog");
+    const nameLabel = createLabelElement("project-name", "Project Name: ")
+    const nameInput = createFormElement("input", "project-name", "project-name", "text", null);
+    const closeButton = createDOM("button", "close", "Close");
+    closeButton.setAttribute("type", "button");
+    const submitButton = createDOM("button", "submit", "Submit");
+
+    form.append(nameLabel, nameInput, closeButton, submitButton);
+
+    dialog.append(formTitle, form);
+
+    closeButton.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    submitButton.addEventListener("click", () => {
+        const formData = new FormData(form);
+        const newProject = new Project(formData.get("project-name"));
+        todo.addProject(newProject);
+        renderSidebar(todo);
+    });
+
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+    });
+
+    return dialog;
+}
+
 function renderProject(project) {
     const main = document.querySelector("main");
 
@@ -276,6 +312,13 @@ function renderSidebar(todo) {
         
         sideBar.append(projectRow);
     }
+    const addProjectButton = createDOM("button", "add-task", "New Project");
+    addProjectButton.addEventListener("click", () => {
+        const dialog = createAddProjectDialog(todo);
+        sideBar.append(dialog);
+        dialog.showModal();
+    });
+    sideBar.append(addProjectButton);
 }
 
 export {
