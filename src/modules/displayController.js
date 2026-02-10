@@ -274,15 +274,12 @@ function renderSidebar(todo) {
     sideBar.textContent = "";
 
     const title = createDOM("h1", "title", "Todo");
-    const viewAll = createDOM("div", "project-row", "All Tasks");
-    viewAll.classList.add("selected");
 
-    sideBar.append(title, viewAll);
+    sideBar.append(title);
 
     for (let i = 0; i < todo.projects.length; i++) {
         const project = todo.projects[i];
-        const projectRow = createDOM("div", "project-row", project.name);
-        
+        const projectRow = createDOM("div", "project-row", project.name);  
         
         projectRow.addEventListener("click", () => {
             const currSelected = document.querySelector(".selected");
@@ -290,6 +287,10 @@ function renderSidebar(todo) {
             projectRow.classList.add("selected");
             renderProject(project);
         });
+
+        if (i === 0) {
+            projectRow.classList.add("selected");
+        }
 
         if (i !== 0) {
             const deleteButton = createDOM("button", "project-delete", "");
