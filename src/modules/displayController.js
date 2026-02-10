@@ -230,6 +230,40 @@ function createAddProjectDialog(todo) {
     return dialog;
 }
 
+function createProjectRow(project, isDefault) {
+    const projectRow = createDOM("div", "project-row", project.name);  
+        
+    projectRow.addEventListener("click", () => {
+        const currSelected = document.querySelector(".selected");
+        currSelected.classList.remove("selected");
+        projectRow.classList.add("selected");
+        renderProject(project);
+    });
+
+    if (isDefault) {
+        projectRow.classList.add("selected");
+    } else {
+        const deleteButton = createDOM("button", "project-delete", "");
+        const closeIcon = createDOM("img", "project-close", "");
+        closeIcon.setAttribute("src", closeImage);
+        deleteButton.append(closeIcon);
+        projectRow.append(deleteButton);
+
+        deleteButton.addEventListener("click", e => {
+            e.stopPropagation();
+            todo.deleteProject(project);
+            if (projectRow.classList.contains("selected")) {
+                renderSidebar(todo);
+                renderProject(todo.projects[0]);
+            } else {
+                projectRow.remove();
+            }
+        });
+    }
+
+    return projectRow;
+}
+
 function renderProject(project) {
     const main = document.querySelector("main");
 
@@ -279,37 +313,14 @@ function renderSidebar(todo) {
 
     for (let i = 0; i < todo.projects.length; i++) {
         const project = todo.projects[i];
-        const projectRow = createDOM("div", "project-row", project.name);  
-        
+        const projectRow = createProjectRow(project, i === 0);
+
         projectRow.addEventListener("click", () => {
             const currSelected = document.querySelector(".selected");
             currSelected.classList.remove("selected");
             projectRow.classList.add("selected");
             renderProject(project);
         });
-
-        if (i === 0) {
-            projectRow.classList.add("selected");
-        }
-
-        if (i !== 0) {
-            const deleteButton = createDOM("button", "project-delete", "");
-            const closeIcon = createDOM("img", "project-close", "");
-            closeIcon.setAttribute("src", closeImage);
-            deleteButton.append(closeIcon);
-            projectRow.append(deleteButton);
-
-            deleteButton.addEventListener("click", e => {
-                e.stopPropagation();
-                todo.deleteProject(project);
-                if (projectRow.classList.contains("selected")) {
-                    renderSidebar(todo);
-                    renderProject(todo.projects[0]);
-                } else {
-                    projectRow.remove();
-                }
-            });
-        }
         
         sideBar.append(projectRow);
     }
