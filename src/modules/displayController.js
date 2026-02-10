@@ -254,13 +254,16 @@ function createProjectRow(todo, project, isDefault) {
 
         deleteButton.addEventListener("click", e => {
             e.stopPropagation();
-            todo.deleteProject(project);
-            if (projectRow.classList.contains("selected")) {
-                renderSidebar(todo);
-                renderProject(todo.projects[0]);
-            } else {
-                projectRow.remove();
+            if (confirm("Are you sure?")) {  
+                todo.deleteProject(project);
+                if (projectRow.classList.contains("selected")) {
+                    renderSidebar(todo);
+                    renderProject(todo.projects[0]);
+                } else {
+                    projectRow.remove();
+                }
             }
+            
         });
     }
 
