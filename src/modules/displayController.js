@@ -1,6 +1,7 @@
 import Task from "./task.js";
 import closeImage from "../img/close.svg";
 import Project from "./project.js";
+import { add } from "date-fns";
 
 const appContainer = document.querySelector(".app-container");
 
@@ -220,7 +221,9 @@ function createAddProjectDialog(todo) {
         const formData = new FormData(form);
         const newProject = new Project(formData.get("project-name"));
         todo.addProject(newProject);
-        renderSidebar(todo);
+        const projectRow = createProjectRow(todo, newProject, false);
+        const addButton = document.querySelector(".sidebar > button");
+        addButton.before(projectRow);
     });
 
     dialog.addEventListener("close", () => {
@@ -230,7 +233,7 @@ function createAddProjectDialog(todo) {
     return dialog;
 }
 
-function createProjectRow(project, isDefault) {
+function createProjectRow(todo, project, isDefault) {
     const projectRow = createDOM("div", "project-row", project.name);  
         
     projectRow.addEventListener("click", () => {
@@ -313,7 +316,7 @@ function renderSidebar(todo) {
 
     for (let i = 0; i < todo.projects.length; i++) {
         const project = todo.projects[i];
-        const projectRow = createProjectRow(project, i === 0);
+        const projectRow = createProjectRow(todo, project, i === 0);
 
         projectRow.addEventListener("click", () => {
             const currSelected = document.querySelector(".selected");
