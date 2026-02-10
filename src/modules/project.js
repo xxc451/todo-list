@@ -1,3 +1,5 @@
+import { compareAsc } from "date-fns";
+
 class Project {
     constructor(name) {
         this.id = crypto.randomUUID();
@@ -7,6 +9,7 @@ class Project {
 
     addTask(task) {
         this.tasks.push(task);
+        this.tasks.sort((a ,b) => compareAsc(a.dueDate, b.dueDate));
     }
 
     removeTask(task) {

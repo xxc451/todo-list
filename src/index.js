@@ -7,7 +7,7 @@ import { format } from "date-fns";
 
 const defaultProject = new Project("Default");
 for (let i = 0; i < 10; i++) {
-    defaultProject.addTask(new Task("Finish TOP", "Need to finish TOP", format(new Date(), "yyyy-MM-dd"), "High"));
+    defaultProject.addTask(new Task("Finish TOP", "Need to finish TOP", new Date(), "High"));
 }
 
 const todo = new Todo();

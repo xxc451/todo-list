@@ -1,7 +1,7 @@
 import Task from "./task.js";
 import closeImage from "../img/close.svg";
 import Project from "./project.js";
-import { add } from "date-fns";
+import { format } from "date-fns";
 
 const appContainer = document.querySelector(".app-container");
 
@@ -45,7 +45,7 @@ function createFormElement(element, id, name, type, value) {
 
 function createDatePrio(task) {
     const container = createDOM("div", "task-date-prio", "");
-    const date = createDOM("p", "task-date", task.dueDate);
+    const date = createDOM("p", "task-date", format(task.dueDate, "yyyy-MM-dd"));
     const prio = createDOM("p", "task-prio", `${task.priority} Priority`);
     prio.classList.add(task.priority);
     container.append(date, prio);
