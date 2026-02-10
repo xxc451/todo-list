@@ -234,21 +234,47 @@ function renderProject(project) {
 
 function renderSidebar(todo) {
     const sideBar = document.querySelector(".sidebar");
+
+    sideBar.textContent = "";
+
     const title = createDOM("h1", "title", "Todo");
     const viewAll = createDOM("div", "project-row", "All Tasks");
     viewAll.classList.add("selected");
 
     sideBar.append(title, viewAll);
 
-    for (const project of todo.projects) {
+    for (let i = 0; i < todo.projects.length; i++) {
+        const project = todo.projects[i];
         const projectRow = createDOM("div", "project-row", project.name);
-        sideBar.append(projectRow);
+        
+        
         projectRow.addEventListener("click", () => {
             const currSelected = document.querySelector(".selected");
             currSelected.classList.remove("selected");
             projectRow.classList.add("selected");
             renderProject(project);
         });
+
+        if (i !== 0) {
+            const deleteButton = createDOM("button", "project-delete", "");
+            const closeIcon = createDOM("img", "project-close", "");
+            closeIcon.setAttribute("src", closeImage);
+            deleteButton.append(closeIcon);
+            projectRow.append(deleteButton);
+
+            deleteButton.addEventListener("click", e => {
+                e.stopPropagation();
+                todo.deleteProject(project);
+                if (projectRow.classList.contains("selected")) {
+                    renderSidebar(todo);
+                    renderProject(todo.projects[0]);
+                } else {
+                    projectRow.remove();
+                }
+            });
+        }
+        
+        sideBar.append(projectRow);
     }
 }
 

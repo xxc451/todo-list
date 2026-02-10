@@ -12,7 +12,7 @@ for (let i = 0; i < 10; i++) {
 
 const todo = new Todo();
 todo.addProject(defaultProject);
-for (let i = 0; i < 1; i++) {
+for (let i = 0; i < 10; i++) {
     todo.addProject(new Project("test"));
 }
 

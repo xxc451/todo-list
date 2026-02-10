@@ -245,9 +245,34 @@ dialog .task-date-prio {
   padding: 8px;
   cursor: pointer;
   border-radius: 10px;
-  border: 1px solid none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .project-row:hover, .project-row.selected {
   outline: 1px var(--color-border) solid;
+}
+
+.project-delete {
+  height: 80%;
+  padding: 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 10px;
+  opacity: 0;
+}
+
+.project-row:hover .project-delete {
+  opacity: 1;
+}
+
+.project-delete:hover {
+  background-color: #fde8e8;
+}
+
+.project-delete img {
+  height: 100%;
+  width: auto;
 }
