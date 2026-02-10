@@ -284,8 +284,14 @@ function renderProject(project) {
 
     for (const task of project.tasks) {
         const taskCard = createDOM("div", "task-card", "");
+        const checkBox = createFormElement("input", "checkbox", null, "checkbox", null);
         const taskName = createDOM("h4", "task-name", task.title);
         const taskDatePrio = createDatePrio(task);
+
+        if (task.isDone) {
+            checkBox.checked = true;
+            taskName.classList.add("strike");
+        }
         
         taskCard.addEventListener("click", () => {
             const taskDialog = createTaskDialog(task, project);
@@ -293,7 +299,20 @@ function renderProject(project) {
             taskDialog.showModal();
         });
 
-        taskCard.append(taskName, taskDatePrio);
+        checkBox.addEventListener("click", e => {
+            e.stopPropagation();
+        });
+
+        checkBox.addEventListener("change", e => {
+            task.isDone = checkBox.checked;
+            if (task.isDone) {
+                taskName.classList.add("strike");
+            } else {
+                taskName.classList.remove("strike");
+            }
+        });
+
+        taskCard.append(checkBox, taskName, taskDatePrio);
         taskGrid.append(taskCard);
     }
 

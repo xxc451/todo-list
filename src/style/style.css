@@ -51,6 +51,7 @@ h1, h2, h3, h4, h5, h6 {
   --color-muted-text: #595959;
   --color-hover: #00767c;
   --color-hover-gray: #7a7a7a;
+  --color-strike-text: #8a8a8a;
 }
 
 body {
@@ -275,4 +276,9 @@ dialog .task-date-prio {
 .project-delete img {
   height: 100%;
   width: auto;
+}
+
+.task-name.strike {
+  color: var(--color-strike-text);
+  text-decoration: line-through;
 }
