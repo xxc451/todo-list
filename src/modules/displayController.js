@@ -236,12 +236,19 @@ function renderSidebar(todo) {
     const sideBar = document.querySelector(".sidebar");
     const title = createDOM("h1", "title", "Todo");
     const viewAll = createDOM("div", "project-row", "All Tasks");
+    viewAll.classList.add("selected");
 
     sideBar.append(title, viewAll);
 
     for (const project of todo.projects) {
         const projectRow = createDOM("div", "project-row", project.name);
         sideBar.append(projectRow);
+        projectRow.addEventListener("click", () => {
+            const currSelected = document.querySelector(".selected");
+            currSelected.classList.remove("selected");
+            projectRow.classList.add("selected");
+            renderProject(project);
+        });
     }
 }
 

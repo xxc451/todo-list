@@ -240,3 +240,14 @@ dialog .task-date-prio {
   background-color: #fde8e8;
   border: 1px solid #b91c1c;
 }
+
+.project-row {
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid none;
+}
+
+.project-row:hover, .project-row.selected {
+  outline: 1px var(--color-border) solid;
+}
