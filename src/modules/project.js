@@ -9,7 +9,7 @@ class Project {
     }
 
     get tasks() {
-        this._tasks.sort((a ,b) => compareAsc(a.dueDate, b.dueDate));
+        this._tasks.sort((a, b) => compareAsc(a.dueDate, b.dueDate));
         return this._tasks;
     }
 

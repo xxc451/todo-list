@@ -7,7 +7,7 @@ class Task {
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
-        this.isDone = true === isDone; 
+        this.isDone = true === isDone;
     }
 
     update(title, description, dueDate, priority) {

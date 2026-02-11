@@ -3,22 +3,22 @@ import Task from "./task.js";
 import { todo } from "./todo.js";
 
 function storageAvailable(type) {
-  let storage;
-  try {
-    storage = window[type];
-    const x = "__storage_test__";
-    storage.setItem(x, x);
-    storage.removeItem(x);
-    return true;
-  } catch (e) {
-    return (
-      e instanceof DOMException &&
-      e.name === "QuotaExceededError" &&
-      // acknowledge QuotaExceededError only if there's something already stored
-      storage &&
-      storage.length !== 0
-    );
-  }
+    let storage;
+    try {
+        storage = window[type];
+        const x = "__storage_test__";
+        storage.setItem(x, x);
+        storage.removeItem(x);
+        return true;
+    } catch (e) {
+        return (
+            e instanceof DOMException &&
+            e.name === "QuotaExceededError" &&
+            // acknowledge QuotaExceededError only if there's something already stored
+            storage &&
+            storage.length !== 0
+        );
+    }
 }
 
 const isAvailable = storageAvailable("localStorage");
@@ -36,10 +36,18 @@ function loadProjects() {
             return [];
         }
 
-        const projects = JSON.parse(projectJSON).map(p => {
+        const projects = JSON.parse(projectJSON).map((p) => {
             const project = new Project(p.name);
-            p._tasks.forEach(task => {
-                project.addTask(new Task(task.title, task.description, task.dueDate, task.priority, task.isDone));
+            p._tasks.forEach((task) => {
+                project.addTask(
+                    new Task(
+                        task.title,
+                        task.description,
+                        task.dueDate,
+                        task.priority,
+                        task.isDone,
+                    ),
+                );
             });
             return project;
         });
@@ -48,7 +56,4 @@ function loadProjects() {
     }
 }
 
-export {
-    saveProjects,
-    loadProjects,
-}
+export { saveProjects, loadProjects };

@@ -28,5 +28,5 @@ export const todo = (() => {
         saveProjects();
     }
 
-    return { getProjects, addProject, deleteProject, loadInitialProjects, };
+    return { getProjects, addProject, deleteProject, loadInitialProjects };
 })();
