@@ -1,16 +1,32 @@
-class Todo {
-    constructor() {
-        this.projects = [];
+import Project from "./project.js";
+import { loadProjects, saveProjects } from "./storage.js";
+
+export const todo = (() => {
+    let projects;
+
+    function loadInitialProjects() {
+        projects = loadProjects();
+        console.log(projects);
+        if (projects.length === 0) {
+            console.log("test");
+            addProject(new Project("Default"));
+        }
     }
 
-    addProject(project) {
-        this.projects.push(project);
+    function getProjects() {
+        return projects;
     }
 
-    deleteProject(project) {
-        const index = this.projects.indexOf(project);
-        this.projects.splice(index, 1);
+    function addProject(project) {
+        projects.push(project);
+        saveProjects();
     }
-}
 
-export default Todo;
+    function deleteProject(project) {
+        const index = projects.indexOf(project);
+        projects.splice(index, 1);
+        saveProjects();
+    }
+
+    return { getProjects, addProject, deleteProject, loadInitialProjects, };
+})();

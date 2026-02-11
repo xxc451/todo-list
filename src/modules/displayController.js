@@ -1,7 +1,8 @@
 import Task from "./task.js";
 import closeImage from "../img/close.svg";
 import Project from "./project.js";
-import { format, fromUnixTime } from "date-fns";
+import { format } from "date-fns";
+import { saveProjects } from "./storage.js";
 
 const appContainer = document.querySelector(".app-container");
 
@@ -264,7 +265,7 @@ function createProjectRow(todo, project, isDefault) {
                 todo.deleteProject(project);
                 if (projectRow.classList.contains("selected")) {
                     renderSidebar(todo);
-                    renderProject(todo.projects[0]);
+                    renderProject(todo.getProjects()[0]);
                 } else {
                     projectRow.remove();
                 }
@@ -316,6 +317,7 @@ function renderProject(project) {
             } else {
                 taskName.classList.remove("strike");
             }
+            saveProjects();
         });
 
         taskCard.append(checkBox, taskName, taskDatePrio);
@@ -342,8 +344,8 @@ function renderSidebar(todo) {
 
     sideBar.append(title);
 
-    for (let i = 0; i < todo.projects.length; i++) {
-        const project = todo.projects[i];
+    for (let i = 0; i < todo.getProjects().length; i++) {
+        const project = todo.getProjects()[i];
         const projectRow = createProjectRow(todo, project, i === 0);
 
         projectRow.addEventListener("click", () => {

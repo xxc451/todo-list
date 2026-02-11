@@ -1,11 +1,13 @@
+import { saveProjects } from "./storage.js";
+
 class Task {
-    constructor(title, description, dueDate, priority) {
+    constructor(title, description, dueDate, priority, isDone) {
         this.id = crypto.randomUUID();
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
-        this.isDone = false; 
+        this.isDone = true === isDone; 
     }
 
     update(title, description, dueDate, priority) {
@@ -13,6 +15,7 @@ class Task {
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
+        saveProjects();
     }
 }
 

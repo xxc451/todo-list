@@ -1,4 +1,5 @@
 import { compareAsc } from "date-fns";
+import { saveProjects } from "./storage.js";
 
 class Project {
     constructor(name) {
@@ -14,11 +15,13 @@ class Project {
 
     addTask(task) {
         this._tasks.push(task);
+        saveProjects();
     }
 
     removeTask(task) {
         const index = this._tasks.indexOf(task);
         this._tasks.splice(index, 1);
+        saveProjects();
     }
 }
 
