@@ -4,12 +4,16 @@ class Project {
     constructor(name) {
         this.id = crypto.randomUUID();
         this.name = name;
-        this.tasks = [];
+        this._tasks = [];
+    }
+
+    get tasks() {
+        this._tasks.sort((a ,b) => compareAsc(a.dueDate, b.dueDate));
+        return this._tasks;
     }
 
     addTask(task) {
-        this.tasks.push(task);
-        this.tasks.sort((a ,b) => compareAsc(a.dueDate, b.dueDate));
+        this._tasks.push(task);
     }
 
     removeTask(task) {
