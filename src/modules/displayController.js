@@ -1,7 +1,7 @@
 import Task from "./task.js";
 import closeImage from "../img/close.svg";
 import Project from "./project.js";
-import { format } from "date-fns";
+import { format, fromUnixTime } from "date-fns";
 
 const appContainer = document.querySelector(".app-container");
 
@@ -22,7 +22,7 @@ function createLabelElement(forId, text) {
     return element;
 }
 
-function createFormElement(element, id, name, type, value) {
+function createFormElement(element, id, name, type, value, isRequired) {
     const node = document.createElement(element);
     if (id) {
         node.setAttribute("id", id);
@@ -40,6 +40,7 @@ function createFormElement(element, id, name, type, value) {
             node.setAttribute("value", value);
         }
     }
+    node.required = isRequired;
     return node;
 }
 
@@ -101,13 +102,14 @@ function createTaskForm(task) {
     form.setAttribute("method", "dialog");
 
     const nameLabel = createLabelElement("task-name", "Title: ")
-    const nameInput = createFormElement("input", "task-name", "task-name", "text", task?.title);
+    const nameInput = createFormElement("input", "task-name", "task-name", "text", task?.title, true);
 
     const descLabel = createLabelElement("task-desc", "Description: ");
-    const descInput = createFormElement("textarea", "task-desc", "task-desc", null, task?.description);
+    const descInput = createFormElement("textarea", "task-desc", "task-desc", null, task?.description, false);
 
+    const formatDate = task ? format(task.dueDate, "yyyy-MM-dd") : null;
     const dateLabel = createLabelElement("task-date", "Due: ");
-    const dateInput = createFormElement("input", "task-date", "task-date", "date", task?.dueDate);
+    const dateInput = createFormElement("input", "task-date", "task-date", "date", formatDate, true);
 
     const prioLabel = createLabelElement("task-priority", "Priority: ");
     const prioSelect = document.createElement("select");
@@ -155,10 +157,12 @@ function createAddTaskDialog(project) {
     });
 
     submitButton.addEventListener("click", () => {
-        const formData = new FormData(form);
-        const newTask = new Task(formData.get("task-name"), formData.get("task-desc"), formData.get("task-date"), formData.get("task-priority"));
-        project.addTask(newTask);
-        renderProject(project);
+        if (form.checkValidity()) {
+            const formData = new FormData(form);
+            const newTask = new Task(formData.get("task-name"), formData.get("task-desc"), formData.get("task-date"), formData.get("task-priority"));
+            project.addTask(newTask);
+            renderProject(project);
+        } 
     });
 
     dialog.addEventListener("close", () => {
@@ -182,9 +186,11 @@ function createEditTaskDialog(task, project) {
     });
 
     submitButton.addEventListener("click", () => {
-        const formData = new FormData(form);
-        task.update(formData.get("task-name"), formData.get("task-desc"), formData.get("task-date"), formData.get("task-priority"));
-        renderProject(project);
+        if (form.checkValidity()) {
+            const formData = new FormData(form);
+            task.update(formData.get("task-name"), formData.get("task-desc"), formData.get("task-date"), formData.get("task-priority"));
+            renderProject(project);
+        } 
     });
 
     dialog.addEventListener("close", () => {
