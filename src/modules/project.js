@@ -17,8 +17,8 @@ class Project {
     }
 
     removeTask(task) {
-        const index = this.tasks.indexOf(task);
-        this.tasks.splice(index, 1);
+        const index = this._tasks.indexOf(task);
+        this._tasks.splice(index, 1);
     }
 }
 
